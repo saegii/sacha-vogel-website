@@ -1,0 +1,8 @@
+{
+  "name": "sacha-vogel-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test"
+  }
+}

@@ -1,24 +1,20 @@
-# sacha-vogel-website
+# <img src="site/logo.svg" alt="" height="32"> sacha-vogel-website
+
+Hallo, schön, dass du da bist. 👋
+
+👉 **[saegii.github.io/sacha-vogel-website](https://saegii.github.io/sacha-vogel-website/)**
+
+## Was drin steckt
+
+- Handgemacht mit **HTML, CSS** und einer Prise **JavaScript**, ohne Framework und ohne Build.
+- Türkis, Pink und ein Vogel, der mehr kann, als man denkt. Tipp: Schreib einfach `vogel`.
+- Getestet mit **Playwright** und automatisch auf **GitHub Pages** veröffentlicht.
+
+## Loslegen
 
 ```
-~/sacha-vogel-website $ ./hallo.sh
-
-   ┌──────────────────────────────────────┐
-   │                                      │
-   │   👋  Hallo, schön, dass du da bist! │
-   │                                      │
-   └──────────────────────────────────────┘
-          \
-           \      __
-            \  __( o)>     piep!
-               \ <_ )
-                `---'
-
-  [■■■■■■■■■■■■■■■■■■■■]  100%  Website ist fertig ✔
-
-~/sacha-vogel-website $ _
+open site/index.html   # anschauen
+npm test               # testen
 ```
 
-Das ist die persönliche Website von **Sacha Vogel**.
-
-Schau dich gerne um – und viel Spass beim Stöbern. 🌱
+Ein Push auf `main` mit grünen Tests bringt die Seite live. 🚀

@@ -122,11 +122,15 @@ function drawPlaying(ink, accent) {
   context.restore();
 }
 
-function drawResult(ink) {
+function drawResult(ink, accent) {
   const { scale, height } = round;
+  const label = 'Dein Flug: ';
   context.fillStyle = ink;
   context.font = `500 ${32 * scale}px Geist, sans-serif`;
-  context.fillText(`Dein Flug: ${round.score} Farbpunkte`, 32 * scale, height - 56 * scale);
+  context.fillText(label, 32 * scale, height - 56 * scale);
+  context.fillStyle = accent;
+  context.fillText(`${round.score} ${round.score === 1 ? 'Farbpunkt' : 'Farbpunkte'}`, 32 * scale + context.measureText(label).width, height - 56 * scale);
+  context.fillStyle = ink;
   context.font = `${15 * scale}px Geist, sans-serif`;
   context.fillText('Klicken oder tippen für eine neue Runde', 32 * scale, height - 28 * scale);
 }
@@ -142,7 +146,7 @@ function drawFrame() {
 
   if (!round.over) moveWorld(secondsLeft);
   drawTrail(ink, accent);
-  if (round.over) drawResult(ink);
+  if (round.over) drawResult(ink, accent);
   else drawPlaying(ink, accent);
 
   document.getElementById('score').textContent = round.over

@@ -1,0 +1,42 @@
+.scene {
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+
+.scene.on {
+  opacity: 1;
+}
+
+.scene .own-box {
+  transform-box: fill-box;
+}
+
+.scene.on .type-in { transform-origin: left; animation: type-in .45s ease-out both; }
+.scene.on .blink { animation: blink 1s steps(1) infinite; }
+.scene.on .scroll { animation: scroll 7s linear infinite; }
+.scene.on .led { animation: led 1.1s ease-in-out infinite; }
+.scene.on .bar { transform-origin: bottom; animation: bar 1s cubic-bezier(.2, .8, .2, 1) both; }
+.scene.on .pop { transform-origin: center; animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
+.scene.on .eye { transform-origin: center; animation: eye 4s infinite; }
+.scene.on .trail { stroke-dasharray: 1000; animation: draw 2.4s ease-out both; }
+.scene.on .fly-in { animation: fly-in 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+.scene.on .glide { animation: glide 2.6s ease-in-out infinite alternate; }
+.scene.on .lid { transform-origin: bottom; animation: lid .9s cubic-bezier(.2, .8, .2, 1) both; }
+.scene.on .rise { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
+.scene.on .drop { animation: drop .7s cubic-bezier(.3, 1.35, .5, 1) both; }
+.scene.on .slide { animation: slide .8s cubic-bezier(.2, .8, .2, 1) both; }
+
+@keyframes type-in { from { transform: scaleX(0); } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes scroll { to { transform: translateY(-120px); } }
+@keyframes led { 50% { opacity: .15; } }
+@keyframes bar { from { transform: scaleY(0); } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes eye { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+@keyframes draw { from { stroke-dashoffset: 1000; } }
+@keyframes fly-in { from { transform: translate(-260px, 120px) rotate(-14deg); opacity: 0; } }
+@keyframes glide { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+@keyframes lid { from { transform: scaleY(.04); } }
+@keyframes rise { from { transform: translateY(50px); opacity: 0; } }
+@keyframes drop { from { transform: translateY(-90px); opacity: 0; } }
+@keyframes slide { from { transform: translateX(-60px); opacity: 0; } }

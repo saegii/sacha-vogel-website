@@ -4,12 +4,213 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sacha Vogel</title>
+  <meta name="description" content="Sacha Vogel, Software Engineer mit einer Schwäche für KI. Luzern.">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="journey.css">
+  <script src="js/random.js" defer></script>
+  <script src="js/artworks.js" defer></script>
+  <script src="js/calculator.js" defer></script>
+  <script src="js/journey.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/game.js" defer></script>
 </head>
 <body>
+  <div class="guides" aria-hidden="true">
+    <div class="wrap grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <header class="top">
+    <div class="wrap">
+      <div class="me">
+        <button id="bird" aria-label="Vogel-Spiel starten" title="Psst">
+          <svg viewBox="0 0 32 24"><path d="M2 14 L12 10 L16 2 L19 10 L30 8 L21 15 L14 22 L12 16 Z"/></svg>
+        </button>
+        Sacha Vogel
+      </div>
+      <nav class="nav" aria-label="Abschnitte">
+        <a href="#werke">Werke</a>
+        <a href="#tun">Was ich tue</a>
+        <a href="#weg">Weg</a>
+        <a href="#draussen">Draussen</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <h1>Sacha Vogel</h1>
-    <p>Hallo, schön, dass du da bist.</p>
+    <section class="band intro" id="start">
+      <div class="wrap grid">
+        <h1>Software Engineer mit einer Schwäche für KI.</h1>
+        <div class="poster crop">
+          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portrait von Sacha Vogel">
+            <rect width="400" height="500" fill="var(--soft)"/>
+            <image href="img/portrait.jpg" x="0" y="-48" width="400" height="600" preserveAspectRatio="xMidYMin meet"/>
+            <circle cx="400" cy="0" r="78" fill="var(--acc)"/>
+            <rect x="0" y="420" width="400" height="80" fill="var(--ink)"/>
+            <path transform="translate(26 440) scale(1.6)" d="M2 14 L12 10 L16 2 L19 10 L30 8 L21 15 L14 22 L12 16 Z" fill="var(--acc)"/>
+            <text x="90" y="466" font-size="13" fill="var(--bg)">Sacha Vogel, Luzern</text>
+            <g stroke="var(--bg)" stroke-width="1" fill="none"><path d="M370 445 V475 M355 460 H385"/><circle cx="370" cy="460" r="8"/></g>
+          </svg>
+        </div>
+        <div class="body">
+          <p class="mute">Entwicklung im ERP-Umfeld bei Bison Schweiz AG in Sursee. Studium AI/ML an der HSLU, Abschluss 2027. Praxisbildner für Lernende. Aus St. Erhard, zu Hause in Luzern.</p>
+          <div class="links">
+            <a class="mark" href="#werke">Werke ansehen</a>
+            <a class="mark" href="https://github.com/saegii">GitHub</a>
+            <a class="mark" href="#kontakt">Hallo sagen</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="werke">
+      <div class="wrap">
+        <div class="head">
+          <h2>Ausgewählte Werke</h2>
+          <p>Vier Projekte aus Studium und Freizeit. Jedes Bild ist aus der Idee des Projekts generiert.</p>
+        </div>
+        <div class="works">
+          <a class="work" href="https://github.com/saegii/cvai-sign-bench">
+            <div class="art crop"><div class="clip"><svg id="art-signbench" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div></div>
+            <div class="meta">
+              <h3>SignBench</h3><span class="year">2026</span>
+              <p>Wie robust erkennen Modelle Verkehrszeichen, wenn das Bild leidet? Vergleich von SIFT mit SVM, CNN und Vision Transformer unter Rauschen, Unschärfe und Verdeckung.</p>
+            </div>
+          </a>
+          <a class="work" href="https://github.com/saegii/nlp">
+            <div class="art crop"><div class="clip"><svg id="art-nlp" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div></div>
+            <div class="meta">
+              <h3>Natural Language Processing</h3><span class="year">2026</span>
+              <p>Von Word Embeddings über rekurrente Netze bis zu Transformern: zwei Projekte, die Sprache in Zahlen verwandeln.</p>
+            </div>
+          </a>
+          <div class="work">
+            <a href="https://github.com/saegii/watts-my-time">
+              <div class="art crop"><div class="clip"><svg id="art-watts" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div></div>
+              <div class="meta">
+                <h3>watts-my-time</h3><span class="year">2025</span>
+                <p>Eine Web-App, die ausrechnet, wie lange ein Akku bis zum gewünschten Ladestand braucht. Direkt zum Ausprobieren:</p>
+              </div>
+            </a>
+            <div class="calc">
+              <label for="battery">Akku <span id="battery-value">60 kWh</span><input id="battery" type="range" min="5" max="100" value="60"></label>
+              <label for="power">Leistung <span id="power-value">11 kW</span><input id="power" type="range" min="2" max="150" value="11"></label>
+              <label for="target">20 % bis <span id="target-value">80 %</span><input id="target" type="range" min="25" max="100" value="80"></label>
+              <output id="charge-time"><b>3 h 16 min</b></output>
+            </div>
+          </div>
+          <a class="work" href="https://github.com/saegii/carbon-emissions-plot">
+            <div class="art crop"><div class="clip"><svg id="art-carbon" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div></div>
+            <div class="meta">
+              <h3>Carbon Emissions</h3><span class="year">2024</span>
+              <p>Datenvisualisierung zu CO₂-Emissionen mit Python und matplotlib, aus der Tidy-Tuesday-Challenge.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="tun">
+      <div class="wrap">
+        <div class="head">
+          <h2>Was ich tue</h2>
+          <p>Bei Bison Schweiz AG. Projektinhalte bleiben vertraulich, die Haltung nicht.</p>
+        </div>
+        <div class="cols">
+          <div><h3>Software für ein ERP</h3><p>Ich entwickle an einem grossen ERP-System mit, an Strukturen, die die Abläufe ganzer Firmen tragen.</p></div>
+          <div><h3>KI im Alltag einführen</h3><p>KI soll nicht nur in Projekten stecken, sondern auch beim Entwickeln helfen. Dafür setze ich mich im Betrieb ein.</p></div>
+          <div><h3>Lernende ausbilden</h3><p>Praxisbildner mit Berufsbildnerkurs. Bisher zwei IPA bis zum Abschluss begleitet.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="weg">
+      <div class="wrap">
+        <div class="head">
+          <h2>Der Weg bis hier</h2>
+          <p>Beim Scrollen zeichnet sich rechts jede Station, vom ersten Laptop bis zum Vogel.</p>
+        </div>
+        <div class="cv">
+          <div class="steps">
+            <div class="step" data-scene="0"><span class="year">2018 bis 2022</span><h3>Lehre Informatiker EFZ</h3><p>Applikationsentwicklung mit Berufsmaturität. Das Fundament.</p></div>
+            <div class="step" data-scene="1"><span class="year">seit 2022</span><h3>Software Engineer, Bison Schweiz AG</h3><p>Entwicklung im ERP-Umfeld in Sursee. Grosse Systeme, klare Strukturen.</p></div>
+            <div class="step" data-scene="2"><span class="year">parallel</span><h3>Praxisbildner</h3><p>Berufsbildnerkurs, Lernende begleitet, zwei IPA abgeschlossen.</p></div>
+            <div class="step" data-scene="3"><span class="year">2023 bis 2027</span><h3>AI/ML an der HSLU</h3><p>Studium Artificial Intelligence and Machine Learning, dazu KI-Einführung im Betrieb.</p></div>
+            <div class="step" data-scene="4"><span class="year">heute</span><h3>Und ausserhalb</h3><p>Gerne aktiv und kreativ, Berge, Fussball beim FC Knutwil. Aufgewachsen in St. Erhard, zu Hause in Luzern.</p></div>
+          </div>
+          <div class="stage"><svg id="stage" viewBox="0 0 500 500" aria-hidden="true"></svg></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="draussen">
+      <div class="wrap">
+        <div class="head">
+          <h2>Ausserhalb des Codes</h2>
+          <p>Am liebsten in den Bergen, sonst einfach aktiv.</p>
+        </div>
+        <div class="out">
+          <figure class="picture">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <path d="M0 300 L0 210 L90 120 L140 170 L220 60 L300 160 L340 130 L400 190 L400 300Z" fill="var(--ink)"/>
+              <path d="M220 60 L245 92 L230 88 L214 100 L200 86Z" fill="var(--bg)"/>
+              <circle cx="320" cy="70" r="26" fill="var(--acc)"/>
+            </svg>
+            <figcaption>Berge</figcaption>
+          </figure>
+          <figure class="picture">
+            <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="300" height="400" fill="var(--ink)"/>
+              <g stroke="var(--bg)" fill="none" stroke-width="3"><rect x="30" y="30" width="240" height="340"/><path d="M30 200 H270"/><circle cx="150" cy="200" r="44"/><rect x="95" y="30" width="110" height="56"/><rect x="95" y="314" width="110" height="56"/></g>
+              <circle cx="190" cy="250" r="11" fill="var(--acc)"/>
+            </svg>
+            <figcaption>FC Knutwil</figcaption>
+          </figure>
+          <figure class="picture">
+            <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <g fill="var(--ink)"><circle cx="120" cy="170" r="34"/><path d="M70 400 V270 Q70 220 120 220 Q170 220 170 270 V400Z"/><circle cx="270" cy="160" r="32"/><path d="M222 400 V262 Q222 212 270 212 Q318 212 318 262 V400Z"/></g>
+              <circle cx="195" cy="262" r="20" fill="var(--acc)"/>
+              <path d="M170 400 V318 Q170 292 195 292 Q220 292 220 318 V400Z" fill="var(--acc)"/>
+            </svg>
+            <figcaption>Familie</figcaption>
+          </figure>
+          <figure class="picture">
+            <svg viewBox="0 0 700 394" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <rect y="260" width="700" height="134" fill="var(--acc)"/>
+              <path d="M40 262 L660 214" stroke="var(--ink)" stroke-width="8"/>
+              <g fill="var(--ink)"><path d="M70 262 V214 L120 180 L170 214 V258Z"/><rect x="430" y="150" width="28" height="92"/><path d="M422 150 L444 116 L466 150Z"/></g>
+            </svg>
+            <figcaption>Luzern</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band contact" id="kontakt">
+      <div class="wrap">
+        <h2><a class="mark" href="https://github.com/saegii">Hallo sagen.</a></h2>
+        <div class="contact-row">
+          <a class="mark" href="https://github.com/saegii">github.com/saegii</a>
+          <span>LinkedIn: Sacha Vogel</span>
+          <span class="mute">Luzern, Schweiz</span>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Sacha Vogel</span>
+      <span>Der Vogel oben links kann mehr, als man denkt.</span>
+    </div>
+  </footer>
+
+  <div id="game" role="dialog" aria-label="Vogel-Spiel">
+    <canvas id="game-canvas"></canvas>
+    <div class="hud">
+      <span id="score">Farbpunkte: 0 · Zeit: 45 s</span>
+      <button id="game-close">Schliessen</button>
+    </div>
+  </div>
 </body>
 </html>

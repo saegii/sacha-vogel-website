@@ -28,7 +28,7 @@ Das Wichtigste: Sacha muss alles **schnell verstehen**.
 
 ## Tech-Stack
 
-- **HTML + CSS** in `site/` – kein Framework.
+- **HTML + CSS** in `site/` – kein Framework. Etwas JavaScript in `site/js/`, eine Datei pro Thema.
 - **Tests:** Playwright in `tests/`, starten mit `npm test`.
 - **Pipeline:** GitHub Actions (`.github/workflows/ci.yml`) testet jeden Push.
 - **Node:** Version in `.nvmrc`, lokal über nvm.

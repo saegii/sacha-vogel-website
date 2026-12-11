@@ -10,10 +10,28 @@ test('shows the name as title', async ({ page }) => {
   await expect(page).toHaveTitle('Sacha Vogel');
 });
 
-test('shows the name as heading', async ({ page }) => {
-  await expect(page.getByRole('heading', { name: 'Sacha Vogel' })).toBeVisible();
+test('shows the statement as main heading', async ({ page }) => {
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software Engineer mit einer Schwäche für KI.');
 });
 
-test('greets the visitor', async ({ page }) => {
-  await expect(page.getByText('Hallo, schön, dass du da bist.')).toBeVisible();
+test('shows the portrait', async ({ page }) => {
+  await expect(page.getByRole('img', { name: 'Portrait von Sacha Vogel' })).toBeVisible();
+  const loaded = await page.evaluate(() => new Promise(resolve => {
+    const image = new Image();
+    image.onload = () => resolve(image.naturalWidth > 0);
+    image.onerror = () => resolve(false);
+    image.src = 'img/portrait.jpg';
+  }));
+  expect(loaded).toBe(true);
+});
+
+test('links to every section', async ({ page }) => {
+  const nav = page.getByRole('navigation', { name: 'Abschnitte' });
+  for (const name of ['Werke', 'Was ich tue', 'Weg', 'Draussen', 'Kontakt']) {
+    await expect(nav.getByRole('link', { name })).toBeVisible();
+  }
+});
+
+test('invites to say hello', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'Hallo sagen.' })).toHaveAttribute('href', 'https://github.com/saegii');
 });

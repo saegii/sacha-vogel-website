@@ -35,3 +35,12 @@ test('links to every section', async ({ page }) => {
 test('invites to say hello', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Hallo sagen.' })).toHaveAttribute('href', 'https://github.com/saegii');
 });
+
+test('links to LinkedIn', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/sacha-vogel-78aa10246/');
+});
+
+test('has the bird as favicon', async ({ page }) => {
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'logo.svg');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0F6B68');
+});

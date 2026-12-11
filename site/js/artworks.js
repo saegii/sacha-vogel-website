@@ -79,3 +79,11 @@ document.getElementById('art-signbench').innerHTML = drawSignBench();
 document.getElementById('art-nlp').innerHTML = drawNlp();
 document.getElementById('art-watts').innerHTML = drawWatts();
 document.getElementById('art-carbon').innerHTML = drawCarbon();
+
+const workObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting));
+}, { rootMargin: '-40% 0px -40% 0px' });
+
+if (matchMedia('(hover: none)').matches) {
+  document.querySelectorAll('.work').forEach(work => workObserver.observe(work));
+}

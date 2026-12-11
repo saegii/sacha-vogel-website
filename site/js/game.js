@@ -4,6 +4,7 @@ const context = canvas.getContext('2d');
 const birdButton = document.getElementById('bird');
 const birdShape = new Path2D('M2 14 L12 10 L16 2 L19 10 L30 8 L21 15 L14 22 L12 16 Z');
 const ROUND_SECONDS = 20;
+const FOLLOW = matchMedia('(pointer: coarse)').matches ? .3 : .1;
 let round = null;
 let frame = 0;
 
@@ -35,8 +36,8 @@ function startRound() {
 
 function moveWorld(secondsLeft) {
   const { width, height, scale } = round;
-  round.x += (round.targetX - round.x) * .1;
-  round.y += (round.targetY - round.y) * .1;
+  round.x += (round.targetX - round.x) * FOLLOW;
+  round.y += (round.targetY - round.y) * FOLLOW;
   round.trail.push([round.x, round.y]);
 
   round.obstacles.forEach(shape => {

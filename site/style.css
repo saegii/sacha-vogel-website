@@ -170,9 +170,11 @@ a.mark:focus-visible {
 }
 
 #bird {
-  display: block;
-  width: 26px;
-  height: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -9px;
   border: 0;
   padding: 0;
   background: none;
@@ -180,8 +182,8 @@ a.mark:focus-visible {
 }
 
 #bird svg {
-  width: 100%;
-  height: 100%;
+  width: 26px;
+  height: 20px;
   fill: var(--ink);
   transition: fill .2s, transform .3s;
 }
@@ -232,6 +234,18 @@ a.mark:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
+}
+
+.links a,
+.contact-row a {
+  position: relative;
+}
+
+.links a::before,
+.contact-row a::before {
+  content: "";
+  position: absolute;
+  inset: -10px -6px;
 }
 
 .poster {
@@ -311,12 +325,14 @@ a.mark:focus-visible {
 }
 
 .work:hover .art .filled,
-.work:focus-within .art .filled {
+.work:focus-within .art .filled,
+.work.in-view .art .filled {
   fill: var(--acc);
 }
 
 .work:hover .art svg,
-.work:focus-within .art svg {
+.work:focus-within .art svg,
+.work.in-view .art svg {
   transform: scale(1.025);
 }
 
@@ -369,7 +385,7 @@ a.mark:focus-visible {
 
 .calc input {
   width: 100%;
-  height: 24px;
+  height: 44px;
   accent-color: var(--ink);
 }
 
@@ -599,14 +615,19 @@ footer .wrap {
     margin-top: 10px;
   }
 
+  .steps {
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+  }
+
   .stage {
     grid-column: 1 / -1;
     grid-row: 1;
-    top: 60px;
-    height: 32vh;
-    z-index: 5;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
+    top: 15vh;
+    height: 70vh;
+    opacity: .2;
+    pointer-events: none;
   }
 
   .step {
@@ -628,6 +649,10 @@ footer .wrap {
 
   .poster {
     grid-column: 1 / -1;
+  }
+
+  .art {
+    aspect-ratio: 16 / 9;
   }
 }
 

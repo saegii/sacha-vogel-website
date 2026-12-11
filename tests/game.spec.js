@@ -7,7 +7,7 @@ test('the bird opens and closes the game', async ({ page }) => {
   const game = page.getByRole('dialog', { name: 'Vogel-Spiel' });
   await page.getByRole('button', { name: 'Vogel-Spiel starten' }).click();
   await expect(game).toBeVisible();
-  await expect(page.locator('#score')).toContainText('Farbpunkte');
+  await expect(page.locator('#score')).toContainText('Zeit: 20 s');
   await page.keyboard.press('Escape');
   await expect(game).toBeHidden();
 });

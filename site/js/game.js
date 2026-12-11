@@ -3,7 +3,7 @@ const canvas = document.getElementById('game-canvas');
 const context = canvas.getContext('2d');
 const birdButton = document.getElementById('bird');
 const birdShape = new Path2D('M2 14 L12 10 L16 2 L19 10 L30 8 L21 15 L14 22 L12 16 Z');
-const ROUND_SECONDS = 45;
+const ROUND_SECONDS = 20;
 let round = null;
 let frame = 0;
 

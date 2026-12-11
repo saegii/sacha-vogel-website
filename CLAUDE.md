@@ -2,6 +2,17 @@
 
 Persönliche Website von Sacha Vogel. GitHub: `saegii/sacha-vogel-website` (Remote via SSH).
 
+## Grundsätze
+
+Das Wichtigste: Sacha muss alles **schnell verstehen**.
+
+- **Reduce to the max.** Immer die einfachste Lösung, die funktioniert.
+- **Lesbarer Code.** Klare Namen, kleine Dateien, keine Tricks.
+- **Keine Kommentare.** Braucht Code einen Kommentar, ist er zu kompliziert → vereinfachen.
+- **Nachhaltig.** Wenig Abhängigkeiten, Standards statt Frameworks.
+- **Tests** für alles, was man sehen oder benutzen kann.
+- **Entscheide dokumentieren** als ADR in `docs/adr/` – kurz und einfach.
+
 ## Git – wichtig
 
 - **Nur der User committet, amendet und pusht.** Claude führt niemals `git commit`, `git commit --amend`, `git push`, Rebase, Force-Push oder Resets von Commits aus.
@@ -12,9 +23,12 @@ Persönliche Website von Sacha Vogel. GitHub: `saegii/sacha-vogel-website` (Remo
 
 ## Arbeitsweise
 
-- Nichts überstürzen: grössere Schritte erst vorschlagen, dann auf Freigabe warten.
+- **Kleine Schritte.** Jeden Schritt kurz erklären und auf OK warten.
 - Kommunikation auf Deutsch.
 
 ## Tech-Stack
 
-_Noch offen._
+- **HTML + CSS** in `site/` – kein Framework.
+- **Tests:** Playwright in `tests/`, starten mit `npm test`.
+- **Pipeline:** GitHub Actions (`.github/workflows/ci.yml`) testet jeden Push.
+- **Node:** Version in `.nvmrc`, lokal über nvm.

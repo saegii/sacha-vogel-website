@@ -11,7 +11,7 @@ test('shows the name as title', async ({ page }) => {
 });
 
 test('shows the statement as main heading', async ({ page }) => {
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software Engineer mit einer Schwäche für KI.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software Engineer mit Begeisterung für KI.');
 });
 
 test('shows the portrait', async ({ page }) => {
